@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تطبيق التصويت - كلب أم قطة؟</title>
+    <title>Voting App - Dog or Cat?</title>
     <style>
         body {
             font-family: 'Arial', sans-serif;
@@ -106,25 +106,23 @@
 </head>
 <body>
     <div class="container">
-        <h1>🗳️ تطبيق التصويت</h1>
-        <p>اختر المفضل لديك: كلب أم قطة؟</p>
-        
+        <h1>🗳️ Voting application </h1>
+        <p>Choose your favorite: dog or cat?</p>        
         <div class="vote-section">
             <form method="POST" action="/vote">
                 <div class="vote-buttons">
                     <button type="submit" name="animal" value="dog" class="vote-btn dog">
-                        🐕 كلب
+                        🐕 Dog
                     </button>
                     <button type="submit" name="animal" value="cat" class="vote-btn cat">
-                        🐱 قطة
+                        🐱 Cat
                     </button>
                 </div>
             </form>
         </div>
 
         <div class="results">
-            <h2>📊 النتائج الحالية</h2>
-            
+            <h2>📊 Current Results</h2>            
             {% set total_votes = results.dog + results.cat %}
             {% if total_votes > 0 %}
                 {% set dog_percentage = (results.dog / total_votes * 100) | round(1) %}
@@ -137,7 +135,7 @@
             <div class="result-item">
                 <div>
                     <span class="emoji">🐕</span>
-                    <strong>كلب: {{ results.dog }} أصوات ({{ dog_percentage }}%)</strong>
+                    <strong>Dog: {{ results.dog }} Vote ({{ dog_percentage }}%)</strong>
                 </div>
                 <div class="result-bar">
                     <div class="result-fill dog-fill" style="width: {{ dog_percentage }}%"></div>
@@ -147,7 +145,7 @@
             <div class="result-item">
                 <div>
                     <span class="emoji">🐱</span>
-                    <strong>قطة: {{ results.cat }} أصوات ({{ cat_percentage }}%)</strong>
+                    <strong>Cat: {{ results.cat }} Vote ({{ cat_percentage }}%)</strong>
                 </div>
                 <div class="result-bar">
                     <div class="result-fill cat-fill" style="width: {{ cat_percentage }}%"></div>
@@ -155,12 +153,12 @@
             </div>
 
             <div class="status">
-                <strong>إجمالي الأصوات: {{ total_votes }}</strong>
+                <strong>Total votes: {{ total_votes }}</strong>
             </div>
         </div>
 
         <div style="margin-top: 30px; font-size: 0.9em; color: #666;">
-            <p>🚀 يعمل على Kubernetes مع ALB Ingress</p>
+            <p>🚀 Runs on Kubernetes with ALB Ingress</p>
             <p>Backend: <code>/api</code> | Frontend: <code>/</code></p>
         </div>
     </div>
