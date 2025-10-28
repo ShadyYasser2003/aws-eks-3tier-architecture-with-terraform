@@ -5,7 +5,7 @@ import os
 
 app = Flask(__name__)
 
-# Get region from environment or use default
+# Get region from environment or use x`default
 AWS_REGION = os.getenv("AWS_REGION", "us-east-1")
 
 # Connect to DynamoDB

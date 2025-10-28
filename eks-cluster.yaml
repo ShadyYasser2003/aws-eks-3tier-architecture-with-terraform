@@ -1,0 +1,23 @@
+# eks-cluster.yaml (النسخة المصححة)
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: vote-eks-cluster
+  region: us-east-1
+  version: "1.29"
+
+iam:
+  withOIDC: true
+
+
+# يجب أن يكون 'managedNodeGroups' على نفس مستوى 'iam' و 'metadata'
+managedNodeGroups:
+  # يجب أن تبدأ '- name' بمسافتين بادئتين تحت 'managedNodeGroups'
+  - name: vote-nodegroup
+    instanceType: t3.medium
+    desiredCapacity: 1
+    minSize: 1
+    maxSize: 3
+    # الصلاحيات الافتراضية للـ Node Group (لا تحتاج صلاحيات DynamoDB هنا)
+    # Node Group Role يخدم الكلاستر نفسه، وليس الـ Pods

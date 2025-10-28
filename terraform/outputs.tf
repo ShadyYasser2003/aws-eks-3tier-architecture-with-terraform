@@ -1,63 +1,43 @@
-# ----------------------
-# Outputs
-# ----------------------
-
+############## ALB Controller script needed ##############
 output "cluster_name" {
-  description = "EKS cluster name"
-  value       = aws_eks_cluster.eks.name
+  value = module.eks.eks_cluster_name
 }
-
-output "cluster_endpoint" {
-  description = "EKS cluster endpoint"
-  value       = aws_eks_cluster.eks.endpoint
-}
-
-output "cluster_security_group_id" {
-  description = "Security group ID attached to the EKS cluster"
-  value       = aws_eks_cluster.eks.vpc_config[0].cluster_security_group_id
+output "region" {
+  value = var.aws_region
 }
 
 output "vpc_id" {
-  description = "VPC ID"
-  value       = aws_vpc.main.id
+  value = module.vpc.vpc_id
 }
-
-output "private_subnet_ids" {
-  description = "Private subnet IDs"
-  value       = aws_subnet.private[*].id
-}
-
-output "public_subnet_ids" {
-  description = "Public subnet IDs"
-  value       = aws_subnet.public[*].id
-}
-
-output "ebs_csi_role_arn" {
-  description = "EBS CSI driver IAM role ARN"
-  value       = aws_iam_role.ebs_csi_irsa_role.arn
-}
-
 output "alb_controller_role_arn" {
-  description = "ALB controller IAM role ARN"
-  value       = aws_iam_role.alb_sa_role.arn
+  value = module.alb_controller.alb_controller_role_arn
+}
+#################################################################
+output "dynamodb_role_arn" {
+  value = module.dynamodb_role.dynamodb_irsa_role_arn
+}
+output "cluster_role_arn" {
+  value = module.iam.cluster_role_arn
+}
+output "node_role_arn" {
+  value = module.iam.node_role_arn
+}
+output "eks_cluster_name" {
+  value = module.eks.eks_cluster_name
 }
 
-output "kubeconfig_command" {
-  description = "Command to update kubeconfig"
-  value       = "aws eks update-kubeconfig --region=${var.region} --name=${var.cluster_name}"
+output "eks_cluster_arn" {
+  value = module.eks.eks_cluster_arn
 }
 
-output "oidc_issuer_url" {
-  description = "OIDC issuer URL"
-  value       = aws_eks_cluster.eks.identity[0].oidc[0].issuer
+output "eks_node_group_name" {
+  value = module.eks.eks_node_group_name
 }
 
-output "alb_security_group_id" {
-  description = "ALB Security Group ID"
-  value       = aws_security_group.alb_sg.id
+output "eks_node_group_arn" {
+  value = module.eks.eks_node_group_arn
 }
-
-output "nodes_security_group_id" {
-  description = "EKS Nodes Security Group ID"
-  value       = aws_security_group.eks_nodes_sg.id
+output "oidc_provider_url" {
+  value = module.eks.oidc_provider_url
+  
 }

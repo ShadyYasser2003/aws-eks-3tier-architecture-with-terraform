@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting Results</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 450px;
+        }
+        .result-item {
+            margin: 20px 0;
+        }
+        .bar {
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .fill {
+            height: 100%;
+            transition: width 0.5s ease;
+        }
+        .dog { background: linear-gradient(90deg, #ff6b6b, #ee5a24); }
+        .cat { background: linear-gradient(90deg, #4834d4, #686de0); }
+        a { display: block; margin-top: 20px; color: #666; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Voting Results</h1>
+        {% set total = results.dog + results.cat %}
+        {% set dog_percent = (results.dog / total * 100) if total > 0 else 0 %}
+        {% set cat_percent = (results.cat / total * 100) if total > 0 else 0 %}
+
+        <div class="result-item">
+            <strong>🐕 Dog: {{ results.dog }} votes ({{ dog_percent|round(1) }}%)</strong>
+            <div class="bar"><div class="fill dog" style="width: {{ dog_percent }}%"></div></div>
+        </div>
+
+        <div class="result-item">
+            <strong>🐱 Cat: {{ results.cat }} votes ({{ cat_percent|round(1) }}%)</strong>
+            <div class="bar"><div class="fill cat" style="width: {{ cat_percent }}%"></div></div>
+        </div>
+
+        <p>Total votes: {{ total }}</p>
+        <a href="/">⬅️ Back to Home</a>
+    </div>
+</body>
+</html>

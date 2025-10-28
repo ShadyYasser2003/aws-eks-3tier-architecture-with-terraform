@@ -33,7 +33,7 @@ def vote():
         if animal:
             try:
                 requests.post(
-                    f"{BACKEND_URL}/vote",
+                    f"{BACKEND_URL}/vote",      
                     json={"animal": animal},
                     headers={'Content-Type': 'application/json'}
                 )

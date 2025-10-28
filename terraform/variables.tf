@@ -1,104 +1,32 @@
-# ----------------------
-# Variables Configuration
-# ----------------------
-
-variable "region" {
-  description = "AWS region"
+variable "aws_region" {
+  description = "AWS region to deploy resources"
   type        = string
-  default     = "us-east-1"
+  default     = "us-east-1"  
 }
 
 variable "cluster_name" {
-  description = "EKS cluster name"
+  description = "EKS Cluster name"
   type        = string
-  default     = "my-eks-cluster"
+  default     = "vote-eks-cluster"
 }
 
-variable "cluster_version" {
-  description = "EKS cluster version"
+variable "dynamodb_table_name" {
+  description = "DynamoDB table name used by backend"
   type        = string
-  default     = "1.29"
-}
-
-variable "vpc_cidr" {
-  description = "VPC CIDR block"
-  type        = string
-  default     = "10.0.0.0/16"
-}
-
-variable "availability_zones" {
-  description = "Availability zones"
-  type        = list(string)
-  default     = ["us-east-1a", "us-east-1b", "us-east-1c"]
-}
-
-variable "node_group_instance_types" {
-  description = "EC2 instance types for node group"
-  type        = list(string)
-  default     = ["t3.medium"]
-}
-
-variable "node_group_desired_size" {
-  description = "Desired number of nodes"
-  type        = number
-  default     = 2
-}
-
-variable "node_group_max_size" {
-  description = "Maximum number of nodes"
-  type        = number
-  default     = 3
-}
-
-variable "node_group_min_size" {
-  description = "Minimum number of nodes"
-  type        = number
-  default     = 1
-}
-
-variable "app_domain" {
-  description = "Domain name for the application"
-  type        = string
-  default     = "vote.example.com"
-}
-
-variable "backend_image" {
-  description = "Backend Docker image"
-  type        = string
-  default     = "shady203/vote-backend"
-}
-
-variable "frontend_image" {
-  description = "Frontend Docker image"
-  type        = string
-  default     = "shady203/frontend123"
-}
-
-variable "postgres_password" {
-  description = "PostgreSQL password"
-  type        = string
-  default     = "postgres123"
-  sensitive   = true
-}
-
-variable "storage_size" {
-  description = "Storage size for PostgreSQL"
-  type        = string
-  default     = "10Gi"
+  default     = "Votes"
 }
 
 variable "tags" {
-  description = "Common tags for all resources"
+  description = "Tags to assign to all resources"
   type        = map(string)
   default = {
-    Environment = "development"
-    Project     = "voting-app"
-    ManagedBy   = "terraform"
+    Environment = "dev"
+    Project     = "vote-app"
   }
 }
-
-variable "ssh_key_name" {
-  description = "EC2 Key Pair name for SSH access to nodes"
+variable "dynamodb_table_arn" {
+  description = "ARN of the DynamoDB table"
   type        = string
-  default     = "KEYPAIR"
+  default     = "arn:aws:dynamodb:us-east-1:529088275461:table/Votes"
+  
 }

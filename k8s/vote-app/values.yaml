@@ -1,0 +1,53 @@
+replicaCount: 1
+
+backend:
+  image:
+    repository: shady203/vote-backend
+    tag: latest
+    pullPolicy: IfNotPresent
+  service:
+    port: 8088
+  
+frontend:
+  image:
+    repository: shady203/vote-frontend
+    tag: latest
+    pullPolicy: IfNotPresent
+  service:
+    port: 8080
+  env:
+    BACKEND_HOST: "vote-backend:8088" # service name of backend inside cluster
+
+ingress:
+  enabled: true
+  annotations:
+    kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}]'
+    alb.ingress.kubernetes.io/target-type: ip
+  hosts:
+    - host: k8s-default-voteappi-62065b2867-1719690318.us-east-1.elb.amazonaws.com
+      paths:
+        - path: /
+          pathType: Prefix
+          serviceName: vote-frontend
+          servicePort: 8080
+        - path: /api
+          pathType: Prefix
+          serviceName: vote-backend
+          servicePort: 8088
+
+# values.yaml
+# ...
+# charts/vote-backend/values.yaml
+
+serviceAccount:
+  # يجب أن يكون هذا هو اسم حساب الخدمة الذي يستخدمه تطبيقك
+  name: dynamodb-sa 
+  
+  # هذا هو المكان الذي سنمرر فيه ARN
+  dynamoDbRoleArn: "arn:aws:iam::529088275461:role/vote-eks-cluster-dynamoRole" 
+
+  annotations: {}
+# ...
+  tls: []
