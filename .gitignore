@@ -5,8 +5,7 @@ terraform/.terraform
 .terraform.lock.hcl
 backend/venv/
 frontend/venv
-.env        
 .DS_Store
 .vscode/
+*.env
 backend/.env
-.env
