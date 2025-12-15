@@ -8,4 +8,4 @@ frontend/venv
 .env        
 .DS_Store
 .vscode/
-
+backend/.env
